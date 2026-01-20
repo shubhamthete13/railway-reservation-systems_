@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header (Optional) -->
+    <div th:replace="fragments/userheader :: header"></div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <h2 class="text-2xl font-bold mb-4">Welcome, <span th:text="${customer.firstname} + ' ' + ${customer.lastname}">User</span>!</h2>
+        
+        <input type="hidden" name="customerId" value="${customer.custId}">
+
+        <!-- User Info Section -->
+        <section class="bg-white p-6 rounded shadow-md mb-6">
+            <h3 class="text-xl font-semibold text-blue-800">Your Information</h3>
+            <p class="mt-2">Email: <span th:text="${customer.email}">user@example.com</span></p>
+            <p class="mt-2">Phone: <span th:text="${customer.phoneNumber}">+1234567890</span></p>
+        </section>
+
+        <!-- Booking Section -->
+        <section class="bg-white p-6 rounded shadow-md mb-6">
+            <h3 class="text-xl font-semibold text-blue-800">Your Bookings</h3>
+            <div th:if="${bookings != null && !bookings.isEmpty()}" class="mt-4">
+                <table class="min-w-full border-collapse">
+                    <thead>
+                        <tr>
+                            <th class="border px-4 py-2">Booking ID</th>
+                            <th class="border px-4 py-2">Train</th>
+                            <th class="border px-4 py-2">Seats</th>
+                            <th class="border px-4 py-2">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="booking : ${bookings}">
+                            <td class="border px-4 py-2" th:text="${booking.id}"></td>
+                            <td class="border px-4 py-2" th:text="${booking.train}"></td>
+                            <td class="border px-4 py-2" th:text="${booking.numberOfSeats}"></td>
+                            <td class="border px-4 py-2" th:text="${booking.status}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div th:if="${bookings == null || bookings.isEmpty()}" class="mt-4 text-gray-500">
+                <p>You have no bookings yet. <a href="/api/bookings/booking" class="text-blue-600 hover:underline">Book a ticket now</a>.</p>
+            </div>
+        </section>
+
+        <!-- Action Links -->
+        <section class="bg-white p-6 rounded shadow-md">
+            <h3 class="text-xl font-semibold text-blue-800">Actions</h3>
+            <div class="mt-4">
+                <!-- Link to show booking form -->
+			<a href="/api/bookings/booking" class="bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700">Book a Ticket</a>
+
+<!-- Link to view/edit profile (assuming '/profile' is properly mapped in a ProfileController) -->
+			<a href="/profile" class="ml-4 bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700">Edit Profile</a>
+    </div>
+        </section>
+    </main>
+
+</body>
+</html>

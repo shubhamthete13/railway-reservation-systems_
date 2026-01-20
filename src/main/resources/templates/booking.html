@@ -1,0 +1,180 @@
+<!--  <!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>IRCTC Booking Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <script>
+        // JavaScript function to update the price when timetable is selected
+        function updatePrice() {
+            var timetableSelect = document.getElementById('timetable');
+            var selectedOption = timetableSelect.options[timetableSelect.selectedIndex];
+            var price = selectedOption.getAttribute('data-price');
+            document.getElementById('price').value = price;
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100">
+
+  <div th:replace="fragments/userheader :: header"></div>
+  
+  <main id="main-content" class="container mx-auto px-4 py-8">
+        <h1 class="text-2xl font-bold mb-4">Booking Form</h1>
+        
+        <!-- Booking Form 
+        <form th:action="@{/api/bookings/booking}" method="post" th:object="${booking}" class="bg-white p-6 rounded shadow-md">
+       
+            <!-- Customer 
+            <div class="mb-4">
+                <label class="block text-gray-700" for="customer">Customer</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="text" id="customer" th:field="*{customer.firstname}" required/>
+            </div>
+
+            <!-- Train (Dropdown) 
+            <div class="mb-4">
+                <label class="block text-gray-700" for="train">Train</label>
+                <select class="w-full border border-gray-300 p-2 rounded" id="train" th:field="*{train}" required>
+                    <option value="" disabled selected>Select a train</option>
+                    <option th:each="train : ${trains}" th:value="${train.trainId}" th:text="${train.trainName}"></option>
+                </select>
+            </div>
+
+            <!-- Timetable (Dropdown) 
+            <div class="mb-4">
+                <label class="block text-gray-700" for="timetable">Timetable</label>
+                <select class="w-full border border-gray-300 p-2 rounded" id="timetable" th:field="*{timetable}" onchange="updatePrice()" required>
+                    <option value="" disabled selected>Select a timetable</option>
+                    <option th:each="timetable : ${timetables}" th:value="${timetable.timetableId}" 
+                            th:data-price="${timetable.price}" th:text="${timetable.departureTime}"></option>
+                </select>
+            </div>
+
+            <!-- Price (Hidden Field to Store Price) 
+            <div class="mb-4">
+                <label class="block text-gray-700" for="price">Price</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="text" id="price" th:field="*{timetable.price}" readonly required/>
+            </div>
+
+            <!-- Number of Seats 
+            <div class="mb-4">
+                <label class="block text-gray-700" for="numberOfSeats">Number of Seats</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="number" id="numberOfSeats" th:field="*{numberOfSeats}" min="1" required/>
+            </div>
+
+            <!-- Booking Date
+            <div class="mb-4">
+                <label class="block text-gray-700" for="departureTime">Booking Date</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="datetime-local" id="departureTime" th:field="*{timetable.departureTime}" required/>
+            </div>
+
+            <!-- Submit Button
+            <button type="submit" class="w-full bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">Submit Booking</button>
+        </form>
+    </main>
+
+</body>
+</html>-->
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>IRCTC Booking Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+</head>
+
+<body class="bg-gray-100">
+
+  <!-- Assuming you have a header fragment -->
+  <div th:replace="fragments/userheader :: header"></div>
+  
+  <main id="main-content" class="container mx-auto px-4 py-8">
+        <h1 class="text-2xl font-bold mb-4">Train Search and Booking</h1>
+        
+        <!-- Train Search Form -->
+        <form th:action="@{/api/bookings/booking}" method="post" th:object="${booking}" class="bg-white p-6 rounded shadow-md">
+        
+        <input type="hidden" name="customerId" value="${customerId}">
+            <!-- From Station -->
+            
+            <div class="mb-4">
+                <label class="block text-gray-700" for="fromStation">From</label>
+                <select class="w-full border border-gray-300 p-2 rounded" id="fromStation" required>
+                    <option value="" disabled selected>Select Departure Station</option>
+                    <option th:each="station : ${stations}" th:value="${station.stationId}" th:text="${station.name}"></option>
+                </select>
+            </div>
+
+            <!-- To Station -->
+            <div class="mb-4">
+                <label class="block text-gray-700" for="toStation">To</label>
+                <select class="w-full border border-gray-300 p-2 rounded" id="toStation" required>
+                    <option value="" disabled selected>Select Arrival Station</option>
+                    <option th:each="station : ${stations}" th:value="${station.stationId}" th:text="${station.name}"></option>
+                </select>
+            </div>
+
+            <!-- Travel Date -->
+            <div class="mb-4">
+                <label class="block text-gray-700" for="travelDate">Travel Date</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="date" id="travelDate" th:field="*{Timetable.departureTime}" required/>
+            </div>
+
+            <!-- Search Button -->
+            <button type="submit" class="w-full bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">Search Trains</button>
+        </form>
+
+        <!-- Available Trains List -->
+        <div th:if="${trains != null}">
+            <h2 class="text-xl font-semibold mt-8 mb-4">Available Trains</h2>
+            <table class="w-full table-auto border-collapse border border-gray-300">
+                <thead>
+                    <tr>
+                        <th class="border border-gray-300 px-4 py-2">Train Name</th>
+                        <th class="border border-gray-300 px-4 py-2">Departure Time</th>
+                        <th class="border border-gray-300 px-4 py-2">Price</th>
+                        <th class="border border-gray-300 px-4 py-2">Seats Available</th>
+                        <th class="border border-gray-300 px-4 py-2">To Station</th> 
+                        <th class="border border-gray-300 px-4 py-2">Form Station</th>
+                        <th class="border border-gray-300 px-4 py-2">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="train : ${trains}">
+                        <td class="border border-gray-300 px-4 py-2" th:text="${train.trainName}"></td>
+                        <td class="border border-gray-300 px-4 py-2" th:text="${timetable.departureTime}"></td>
+                        <td class="border border-gray-300 px-4 py-2" th:text="${timetables[0].price}"></td>
+                        
+                        <td class="border border-gray-300 px-4 py-2" th:text="${train.availableSeats}"></td>
+                        <td class="border border-gray-300 px-4 py-2">
+    <span th:each="timetable : ${train.timetables}" th:text="${timetable.sourceStation.name}"></span>
+</td>
+<td class="border border-gray-300 px-4 py-2">
+    <span th:each="timetable : ${train.timetables}" th:text="${timetable.destinationStation.name}"></span>
+</td>
+                        
+                        <td class="border border-gray-300 px-4 py-2">
+                        <form th:action="@{/api/bookings/books/{trainId}(trainId=${train.trainId})}" method="get">
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Book</button>
+</form>
+
+                        </td>
+                    </tr>
+                </tbody>
+                
+                
+                
+                
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>
+
+

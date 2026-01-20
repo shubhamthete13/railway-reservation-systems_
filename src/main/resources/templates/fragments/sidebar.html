@@ -1,0 +1,29 @@
+<!-- src/main/resources/templates/fragments/sidebar.html -->
+<header>
+<div class="w-64 bg-white text-gray-800 min-h-screen shadow-lg">
+    <div class="text-center py-6">
+        <img alt="Indian Railways Logo" class="h-12" height="50"
+        src="https://storage.googleapis.com/a1aa/image/EXkntAygSWJ4lWwf8CGYXQsHuJbL_m-f8FE8msgnw04.jpg" width="50"/>
+        <h2 class="text-3xl font-semibold tracking-wide mt-4 heading">Admin Dashboard</h2>
+    </div>
+    <nav class="mt-10">
+        <ul>
+            <li>
+                <a th:href="@{/train/addtrain}" class="block py-3 px-4 rounded-lg hover:bg-teal-900 transition-all duration-300">Manage Trains</a>
+            </li>
+            <li>
+                <a th:href="@{/station/addstation}" class="block py-3 px-4 rounded-lg hover:bg-teal-900 transition-all duration-300">Manage Stations</a>
+            </li>
+            <li>
+                <a th:href="@{/timetable/addtimetable}" class="block py-3 px-4 rounded-lg hover:bg-teal-900 transition-all duration-300">Manage Timetable</a>
+            </li>
+            <li>
+                <a class="block py-3 px-4 rounded-lg hover:bg-teal-900 transition-all duration-300">Manage Bookings</a>
+            </li>
+            <li>
+                <a href="/" class="block py-3 px-4 rounded-lg hover:bg-teal-900 transition-all duration-300">Logout</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+</header>

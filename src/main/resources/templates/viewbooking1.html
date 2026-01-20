@@ -1,0 +1,97 @@
+<!-- <!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow-lg">
+            <h1 class="text-2xl font-bold text-blue-800 mb-4">Booking Confirmation</h1>
+
+            <div class="border-t border-gray-300 py-4">
+                <p class="text-lg"><strong>Booking ID:</strong> <span th:text="${booking.bookingId}"></span></p>
+                <p class="text-lg"><strong>Train Name:</strong> <span th:text="${booking.train.trainName}"></span></p>
+                <p class="text-lg"><strong>Customer Name:</strong> <span th:text="${booking.customer.firstName}"></span></p>
+                <p class="text-lg"><strong>Number of Seats:</strong> <span th:text="${booking.numberOfSeats}"></span></p>
+                <p class="text-lg"><strong>Total Amount:</strong> ₹<span th:text="${booking.totalAmount}"></span></p>
+                <p class="text-lg"><strong>Booking Date:</strong> <span th:text="${#temporals.format(booking.bookingDate, 'dd-MM-yyyy HH:mm')}"></span></p>
+            </div>
+
+            <div class="mt-6 text-center">
+                <a href="/" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-500">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
+ -->
+ 
+ <!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+ <div th:replace="fragments/userheader :: header"></div>
+    <main class="container mx-auto px-4 py-8">
+        <h1 class="text-2xl font-bold text-blue-800 mb-4">My Bookings</h1>
+
+        <!-- If no bookings exist -->
+        <p th:if="${#lists.isEmpty(bookings)}" class="text-lg text-red-500">No bookings found.</p>
+
+        <!-- If bookings exist, display them in a table -->
+        <table th:if="${not #lists.isEmpty(bookings)}" class="w-full bg-white shadow-md rounded-lg">
+            <thead class="bg-blue-600 text-white">
+                <tr>
+                    <th class="py-2 px-4">Booking ID</th>
+                    <th class="py-2 px-4">Customer Name</th>
+                    <th class="py-2 px-4">Train Name</th>
+                    <th class="py-2 px-4">Seats</th>
+                    <th class="py-2 px-4">Amount</th>
+                     <th class="py-2 px-4">Departure Date</th>
+                    <th class="py-2 px-4">Booking Date</th>
+                    <th class="py-2 px-4">Action</th> 
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="booking : ${bookings}" class="border-b text-center">
+                    <td class="py-2 px-4" th:text="${booking.bookingId}"></td>
+                    <td class="py-2 px-4" th:text="${booking.customer.firstname}"></td>
+                    <td class="py-2 px-4" th:text="${booking.train.trainName}"></td>
+                    <td class="py-2 px-4" th:text="${booking.numberOfSeats}"></td>
+                    <td class="py-2 px-4">₹<span th:text="${booking.totalAmount}"></span></td>
+                     <td class="py-2 px-4" th:text="${booking.timetable.departureTime}"></td>
+                    <td class="py-2 px-4" th:text="${#temporals.format(booking.bookingDate, 'dd-MM-yyyy HH:mm')}"></td>
+                   		<td class="py-2 px-4">
+                   		 <a th:href="@{/api/bookings/booking/ticket/{id}(id=${booking.bookingId})}" class="text-blue-600 hover:text-blue-800">View Ticket</a>
+                  
+    <a th:href="@{/api/bookings/delete/{bookingId}(bookingId=${booking.bookingId})}" 
+       class="text-red-600 hover:text-red-800 ml-4"
+       onclick="return confirm('Are you sure you want to cancel this booking?');">
+       Cancel
+    </a>
+</td>
+
+                   		
+
+       
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="mt-6 text-center">
+            <a href="/api/customer/login" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-500">Back</a>
+        </div>
+    </main>
+
+</body>
+</html>
+ 

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Indian Railways</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+</head>
+<div th:replace="fragments/header :: header"></div>
+<body class="font-sans">
+
+<main id="main-content" class="relative min-h-screen">
+    <!-- Content Section -->
+    <div class="relative z-10 container mx-auto px-4 py-8" 
+     style="background-image: url('https://images.unsplash.com/photo-1591297095887-0c13c8baf6c9?crop=entropy&cs=tinysrgb&fit=max&w=1080'); background-size: cover; background-position: center;">
+    <div class="flex flex-col lg:flex-row items-center">
+        <div class="w-full lg:w-1/2 bg-white bg-opacity-90 p-8 rounded">
+            <div class="flex space-x-4 mb-4">
+                <button class="bg-blue-800 text-white px-4 py-2 rounded">PNR STATUS</button>
+                <button class="bg-blue-800 text-white px-4 py-2 rounded">CHARTS / VACANCY</button>
+            </div>
+            <h1 class="text-3xl font-bold text-blue-800 mb-4">BOOK TICKET</h1>
+            
+            <form action="/search-train" method="post" class="space-y-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-map-marker-alt text-gray-500"></i>
+                    <input list="from-stations" name="from" class="border border-gray-300 rounded px-4 py-2 w-full" placeholder="From" />
+                    <datalist id="from-stations">
+                        <option th:each="history : ${history}" th:value="${history.fromStation}"></option>
+                    </datalist>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-map-marker-alt text-gray-500"></i>
+                    <input list="to-stations" name="to" class="border border-gray-300 rounded px-4 py-2 w-full" placeholder="To" />
+                    <datalist id="to-stations">
+                        <option th:each="history : ${history}" th:value="${history.toStation}"></option>
+                    </datalist>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-calendar-alt text-gray-500"></i>
+                    <input class="border border-gray-300 rounded px-4 py-2 w-full" placeholder="DD/MM/YYYY" type="date" />
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-users text-gray-500"></i>
+                    <select class="border border-gray-300 rounded px-4 py-2 w-full">
+                        <option>All Classes</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-users text-gray-500"></i>
+                    <select class="border border-gray-300 rounded px-4 py-2 w-full">
+                        <option>GENERAL</option>
+                    </select>
+                </div>
+
+                <div class="flex space-x-4">
+                    <label class="flex items-center">
+                        <input class="mr-2" type="checkbox" /> Person With Disability Concession
+                    </label>
+                    <label class="flex items-center">
+                        <input class="mr-2" type="checkbox" /> Flexible With Date
+                    </label>
+                    <label class="flex items-center">
+                        <input class="mr-2" type="checkbox" /> Train with Available Berth
+                    </label>
+                    <label class="flex items-center">
+                        <input class="mr-2" type="checkbox" /> Railway Pass Concession
+                    </label>
+                </div>
+
+                <button class="bg-orange-500 text-white px-4 py-2 rounded">Search</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+    <!-- Additional Information Section -->
+    <div class="mt-8 bg-gray-100 p-4 rounded">
+        <p class="text-blue-800">
+            Customers can use enhanced interface for their IRCTC related queries!!
+            <a class="text-blue-800 underline" href="https://equery.irctc.co.in">https://equery.irctc.co.in</a>
+        </p>
+        <p class="text-red-600">
+            Customer Care Numbers : 14646/08044647999 /08035734999
+        </p>
+        <p class="text-blue-800">
+            BEWARE OF FRAUDSTERS: Always download official IRCTC Rail Connect App from the Google Play Store or Apple App Store only.
+        </p>
+    </div>
+
+    <!-- Other Service Options -->
+    <div class="text-center py-10">
+        <h1 class="text-2xl font-bold">
+            Have you not found the right one?
+            <br />
+            Find a service suitable for you here.
+        </h1>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 mt-10 mx-4">
+            <!-- Service Options -->
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-plane text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">FLIGHTS</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-hotel text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">HOTELS</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-chart-line text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">RAIL DRISHTI</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-utensils text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">E-CATERING</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-bus text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">BUS</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-umbrella-beach text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">HOLIDAY PACKAGES</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-train text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">TOURIST TRAIN</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-mountain text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">HILL RAILWAYS</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-subway text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">CHARTER TRAIN</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-images text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">GALLERY</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Holiday Packages -->
+    <div class="container mx-auto py-8">
+        <h1 class="text-4xl font-bold text-center mb-8">HOLIDAYS</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Holiday Package Cards -->
+            <div class="bg-white shadow-md rounded-lg overflow-hidden">
+                <img alt="Maharajas' Express" class="w-full h-48 object-cover" src="https://storage.googleapis.com/a1aa/image/ZaD4HYMsMK_CZn4zXim5wZbDkyTK4K0klgO-E74L6fg.jpg" />
+                <div class="p-6">
+                    <h2 class="text-xl font-semibold">Maharajas' Express</h2>
+                    <p class="text-gray-600">Indian Railways' luxury train journey.</p>
+                    <a class="text-blue-800 underline mt-4 inline-block" href="#">Read More</a>
+                </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden">
+                <img alt="Royal Rajasthan" class="w-full h-48 object-cover" src="https://storage.googleapis.com/a1aa/image/q2U1E1aAMuGHpO2D84P_oGJgs8BvHk_-Tfi-t8Uk7T8.jpg" />
+                <div class="p-6">
+                    <h2 class="text-xl font-semibold">Royal Rajasthan</h2>
+                    <p class="text-gray-600">Explore the heritage of Rajasthan by train.</p>
+                    <a class="text-blue-800 underline mt-4 inline-block" href="#">Read More</a>
+                </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden">
+                <img alt="The Deccan Odyssey" class="w-full h-48 object-cover" src="https://storage.googleapis.com/a1aa/image/eKTvgj-2R-e4M1dqS3MXfn-yFSikjO-JH7ZuHqHa5zY.jpg" />
+                <div class="p-6">
+                    <h2 class="text-xl font-semibold">The Deccan Odyssey</h2>
+                    <p class="text-gray-600">A luxury journey across India.</p>
+                    <a class="text-blue-800 underline mt-4 inline-block" href="#">Read More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+    <!-- Layout with content replacement
+    <div th:replace="~{layouts/layout.html}:: content"> -->
+    
+     
+     <!--  <main id="main-content" class="relative min-h-screen">
+    <!-- Background Image 
+    <img alt="Indian Railways Train" class="absolute inset-0 w-full h-full object-cover z-0" src="https://storage.googleapis.com/a1aa/image/zpGWGvYdeAZ5fLJ7wRxVhsll0epXfby5MrBJQQCPkBU.jpg" />
+    <!-- Content Section 
+    <div class="relative z-10 container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row items-center">
+            <!-- Train Ticket Booking Form 
+            <div class="w-full lg:w-1/2 bg-white bg-opacity-90 p-8 rounded">
+                <div class="flex space-x-4 mb-4">
+                    <button class="bg-blue-800 text-white px-4 py-2 rounded">
+                        PNR STATUS
+                    </button>
+                    <button class="bg-blue-800 text-white px-4 py-2 rounded">
+                        CHARTS / VACANCY
+                    </button>
+                </div>
+                <h1 class="text-3xl font-bold text-blue-800 mb-4">BOOK TICKET</h1>
+                <form class="space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-map-marker-alt text-gray-500"></i>
+                        <input class="border border-gray-300 rounded px-4 py-2 w-full" placeholder="From" type="text" />
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-map-marker-alt text-gray-500"></i>
+                        <input class="border border-gray-300 rounded px-4 py-2 w-full" placeholder="To" type="text" />
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-calendar-alt text-gray-500"></i>
+                        <input class="border border-gray-300 rounded px-4 py-2 w-full" placeholder="DD/MM/YYYY" type="text" value="10/02/2025" />
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-users text-gray-500"></i>
+                        <select class="border border-gray-300 rounded px-4 py-2 w-full">
+                            <option>All Classes</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-users text-gray-500"></i>
+                        <select class="border border-gray-300 rounded px-4 py-2 w-full">
+                            <option>GENERAL</option>
+                        </select>
+                    </div>
+                    <div class="flex space-x-4">
+                        <label class="flex items-center">
+                            <input class="mr-2" type="checkbox" /> Person With Disability Concession
+                        </label>
+                        <label class="flex items-center">
+                            <input class="mr-2" type="checkbox" /> Flexible With Date
+                        </label>
+                        <label class="flex items-center">
+                            <input class="mr-2" type="checkbox" /> Train with Available Berth
+                        </label>
+                        <label class="flex items-center">
+                            <input class="mr-2" type="checkbox" /> Railway Pass Concession
+                        </label>
+                    </div>
+                    <button class="bg-orange-500 text-white px-4 py-2 rounded">Search</button>
+                </form>
+            </div>
+        </div>
+   </div>
+
+    <!-- Additional Information Section 
+    <div class="mt-8 bg-gray-100 p-4 rounded">
+        <p class="text-blue-800">
+            Customers can use enhanced interface for their IRCTC related queries!!
+            <a class="text-blue-800 underline" href="https://equery.irctc.co.in">https://equery.irctc.co.in</a>
+        </p>
+        <p class="text-red-600">
+            Customer Care Numbers : 14646/08044647999 /08035734999
+        </p>
+        <p class="text-blue-800">
+            BEWARE OF FRAUDSTERS: Always download official IRCTC Rail Connect App from the Google Play Store or Apple App Store only.
+        </p>
+    </div>
+
+    <!-- Other Service Options 
+    <div class="text-center py-10">
+        <h1 class="text-2xl font-bold">
+            Have you not found the right one?
+            <br />
+            Find a service suitable for you here.
+        </h1>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 mt-10 mx-4">
+            <!-- Service Options 
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-plane text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">FLIGHTS</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-hotel text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">HOTELS</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-chart-line text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">RAIL DRISHTI</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-utensils text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">E-CATERING</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-bus text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">BUS</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-umbrella-beach text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">HOLIDAY PACKAGES</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-train text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">TOURIST TRAIN</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-mountain text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">HILL RAILWAYS</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-subway text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">CHARTER TRAIN</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center border rounded-full">
+                    <i class="fas fa-images text-2xl"></i>
+                </div>
+                <p class="mt-2 font-bold">GALLERY</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Holiday Packages 
+    <div class="container mx-auto py-8">
+        <h1 class="text-4xl font-bold text-center mb-8">HOLIDAYS</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Holiday Package Cards 
+            <div class="bg-white shadow-md rounded-lg overflow-hidden">
+                <img alt="Maharajas' Express" class="w-full h-48 object-cover" src="https://storage.googleapis.com/a1aa/image/ZaD4HYMsMK_CZn4zXim5wZbDkyTK4K0klgO-E74L6fg.jpg" />
+                <div class="p-6">
+                    <h2 class="text-xl font-semibold">Maharajas' Express</h2>
+                    <p class="text-gray-600">Indian Railways' luxury train journey.</p>
+                    <a class="text-blue-800 underline mt-4 inline-block" href="#">Read More</a>
+                </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden">
+                <img alt="Royal Rajasthan" class="w-full h-48 object-cover" src="https://storage.googleapis.com/a1aa/image/q2U1E1aAMuGHpO2D84P_oGJgs8BvHk_-Tfi-t8Uk7T8.jpg" />
+                <div class="p-6">
+                    <h2 class="text-xl font-semibold">Royal Rajasthan</h2>
+                    <p class="text-gray-600">Explore the heritage of Rajasthan by train.</p>
+                    <a class="text-blue-800 underline mt-4 inline-block" href="#">Read More</a>
+                </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden">
+                <img alt="The Deccan Odyssey" class="w-full h-48 object-cover" src="https://storage.googleapis.com/a1aa/image/eKTvgj-2R-e4M1dqS3MXfn-yFSikjO-JH7ZuHqHa5zY.jpg" />
+                <div class="p-6">
+                    <h2 class="text-xl font-semibold">The Deccan Odyssey</h2>
+                    <p class="text-gray-600">A luxury journey across India.</p>
+                    <a class="text-blue-800 underline mt-4 inline-block" href="#">Read More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</main>
+ --> 
+
+    
+
+    <div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

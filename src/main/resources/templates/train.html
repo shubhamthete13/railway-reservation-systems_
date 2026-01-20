@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title th:text="${train.trainId != null ? 'Edit Train' : 'Add Train'}"></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font (Sitka) */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: white;
+        }
+
+        .heading {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .text-light {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            background-color: #f7fafc; /* Light cool white */
+        }
+
+        /* Sidebar Links - Optional styling */
+        .sidebar a {
+            color: #2d3748; /* Dark grey for links */
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- Header and Sidebar -->
+    <div class="flex">
+        <!-- Sidebar -->
+        <div th:replace="fragments/sidebar :: header" class="w-1/4 bg-gray-800 text-white p-6 h-screen">
+            <!-- Sidebar content (links, navigation, etc.) can be here -->
+            <!-- Just a placeholder for the sidebar -->
+        </div>
+
+        <!-- Main Content (Add/Edit Train Form) -->
+        <main class="w-3/4 p-6">
+            <h1 class="text-2xl font-bold mb-4" th:text="${train.trainId != null ? 'Edit Train' : 'Add Train'}"></h1>
+
+            <!-- Train Form -->
+            <form th:action="@{/train/addtrain}" method="post" th:object="${train}" class="bg-white p-6 rounded shadow-md">
+
+                <!-- Train ID (hidden field for editing) -->
+                <input type="hidden" th:field="*{trainId}" />  <!-- Hidden field for train ID -->
+
+                <!-- Train Name -->
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="trainName">Train Name</label>
+                    <input class="w-full border border-gray-300 p-2 rounded" type="text" id="trainName" name="trainName" th:field="*{trainName}" required/>
+                </div>
+
+                <!-- Total Seats -->
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="totalSeats">Total Seats</label>
+                    <input class="w-full border border-gray-300 p-2 rounded" type="number" id="totalSeats" name="totalSeats" th:field="*{totalSeats}" required/>
+                </div>
+
+                <!-- Available Seats -->
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="availableSeats">Available Seats</label>
+                    <input class="w-full border border-gray-300 p-2 rounded" type="number" id="availableSeats" name="availableSeats" th:field="*{availableSeats}" required/>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <span th:text="${train.trainId != null ? 'Update Train' : 'Add Train'}"></span>
+                </button>
+
+                <!-- Back to Dashboard -->
+                <div class="mt-4 text-center">
+                    <a th:href="@{/railway/admindashboard}" class="text-blue-600 hover:underline">Back to Dashboard</a>
+                </div>
+            </form>
+        </main>
+    </div>
+
+</body>
+</html>

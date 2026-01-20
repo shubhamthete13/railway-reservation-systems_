@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookings</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.0.3/dist/tailwind.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: white;
+        }
+
+        .heading {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .text-light {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex">
+        <div th:replace="fragments/sidebar :: header" class="w-1/4 bg-gray-800 text-white p-6 h-screen"></div>
+
+        <main class="w-3/4 p-6">
+            <h1 class="text-2xl font-bold mb-4">Manage Bookings</h1>
+
+            <div class="overflow-x-auto">
+                <table class="table-auto w-full bg-white shadow-md rounded">
+                    <thead>
+                        <tr>
+                            <th class="px-4 py-2 text-left text-gray-700">Booking ID</th>
+                            <th class="px-4 py-2 text-left text-gray-700">User Name</th>
+                            <th class="px-4 py-2 text-left text-gray-700">Train Name</th>
+                            <th class="px-4 py-2 text-left text-gray-700">Seats</th>
+                            <th class="px-4 py-2 text-left text-gray-700">Total Price</th> 
+                            <th class="px-4 py-2 text-left text-gray-700">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="booking : ${bookings}">
+                            <td th:text="${booking.bookingId}" class="px-4 py-2"></td>
+                            <td th:text="${booking.customer.firstname}" class="px-4 py-2"></td>
+                            <td th:text="${booking.train.trainName}" class="px-4 py-2"></td>
+                            <td th:text="${booking.numberOfSeats}" class="px-4 py-2"></td> 
+                            <td th:text="${booking.totalAmount}" class="px-4 py-2"></td> 
+                            <td class="px-4 py-2">
+                                <a th:href="@{/booking/delete/{id}(id=${booking.bookingId})}" class="text-red-600 hover:text-red-800 ml-4">Delete</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-6 text-center">
+                <a th:href="@{/railway/admindashboard}" class="bg-blue-800 text-white px-6 py-3 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">Back to Dashboard</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Book Ticket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+	<div th:replace="fragments/userheader :: header"></div>
+	
+    <main id="main-content" class="container mx-auto px-4 py-8">
+        <h1 class="text-2xl font-bold mb-4">Book Ticket</h1>
+
+        <!-- Booking Form-->
+        <form th:action="@{/api/bookings/books/{trainId}(trainId=${train.trainId})}" method="post" th:object="${booking}" class="bg-white p-6 rounded shadow-md">
+        <input type="hidden" th:if="${customer != null}" th:value="${customer.custId}" />
+        
+       <div class="mb-4">
+                <label class="block text-gray-700">Train Name</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="text" name="trainName" th:value="${train.trainName}" readonly/>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700">Price per Seat</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="text" th:value="${timetable.price}" readonly/>
+            </div>
+
+            <!-- Number of Seats-->
+            <div class="mb-4">
+                <label class="block text-gray-700" for="numSeats">Number of Seats</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="number" id="numSeats" th:field="*{numberOfSeats}" min="1" required/>
+            </div>
+
+            <!-- Total Amount Calculation-->
+            <div class="mb-4">
+                <label class="block text-gray-700">Total Amount</label>
+                <input class="w-full border border-gray-300 p-2 rounded bg-gray-100" type="text" id="totalAmount" th:field="*{totalAmount}" readonly/>
+            </div>
+
+            <!-- <!-- Hidden Customer ID-->
+			
+            <!--Submit Button-->
+            <button type="submit" class="w-full bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                Book Now
+            </button>
+        </form>
+    </main>
+
+    <script th:inline="javascript">
+        document.getElementById("numSeats").addEventListener("input", function() {
+            let numSeats = this.value;
+            let pricePerSeat = /*[[${timetable.price}]]*/ 0; // Thymeleaf injects price here
+
+            if (numSeats && pricePerSeat) {
+                let totalAmount = numSeats * pricePerSeat;
+                document.getElementById("totalAmount").value = totalAmount.toFixed(2);
+            }
+        });
+    </script>
+</body>
+</html>

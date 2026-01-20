@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title th:text="${station.stationId != null ? 'Edit Station' : 'Add Station'}"></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font (Poppins) */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: white;
+        }
+
+        .heading {
+            font-weight: 600;
+        }
+
+        .text-light {
+            font-weight: 300;
+        }
+
+        .sidebar {
+            background-color: #f7fafc;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="flex">
+        <!-- Sidebar -->
+        <div th:replace="fragments/sidebar :: header" class="w-1/4 bg-gray-800 text-white p-6 h-screen"></div>
+
+        <!-- Main Content (Add/Edit Station Form) -->
+        <main class="w-3/4 p-6">
+            <h1 class="text-2xl font-bold mb-4" th:text="${station.stationId != null ? 'Edit Station' : 'Add Station'}"></h1>
+
+            <!-- Station Form -->
+            <form th:action="@{/station/addstation}" method="post" th:object="${station}" class="bg-white p-6 rounded shadow-md">
+                <input type="hidden" th:field="*{stationId}" />
+
+                <!-- Station Code -->
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="stationCode">Station Code</label>
+                    <input class="w-full border border-gray-300 p-2 rounded" type="text" id="stationCode" name="stationCode" th:field="*{stationCode}" required/>
+                </div>
+
+                <!-- Station Name -->
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="name">Station Name</label>
+                    <input class="w-full border border-gray-300 p-2 rounded" type="text" id="name" name="name" th:field="*{name}" required/>
+                </div>
+
+                <!-- City -->
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="city">City</label>
+                    <input class="w-full border border-gray-300 p-2 rounded" type="text" id="city" name="city" th:field="*{city}" required/>
+                </div>
+
+                <!-- State -->
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="state">State</label>
+                    <input class="w-full border border-gray-300 p-2 rounded" type="text" id="state" name="state" th:field="*{state}" required/>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <span th:text="${station.stationId != null ? 'Update Station' : 'Add Station'}"></span>
+                </button>
+
+                <!-- Back to Dashboard -->
+                <div class="mt-4 text-center">
+                    <a th:href="@{/railway/admindashboard}" class="text-blue-600 hover:underline">Back to Dashboard</a>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>

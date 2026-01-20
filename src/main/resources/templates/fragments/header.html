@@ -1,0 +1,40 @@
+<header th:fragment="header" class="bg-white shadow sticky top-0 z-50">
+   <div class="container mx-auto flex justify-between items-center py-2 px-4">
+  
+      <img alt="Indian Railways Logo" class="h-12" height="50"
+           src="https://storage.googleapis.com/a1aa/image/EXkntAygSWJ4lWwf8CGYXQsHuJbL_m-f8FE8msgnw04.jpg" width="50"/>
+           
+      <div class="flex space-x-4">
+         <a class="text-blue-800" th:href="@{/railway/login}"> LOGIN </a>
+         <a class="text-black" th:href="@{/railway/register}"> REGISTER </a>
+         <a class="text-black" href="#"> AGENT LOGIN </a>
+         <a class="text-black" th:href="@{/railway/contact}"> CONTACT US </a>
+         <a class="text-black" href="#"> HELP & SUPPORT </a>
+         <a class="text-red-600" href="#"> DAILY DEALS </a>
+         <a class="text-black" href="#"> ALERTS </a>
+         <span class="text-black"> 10-Feb-2025 [12:23:30] </span>
+         <a class="text-black" href="#"> A </a>
+         <a class="text-black" href="#"> A </a>
+         <a class="text-black" href="#"> A </a>
+         <a class="text-black" href="#"> हिंदी </a>
+      </div>
+   </div>
+   <nav class="bg-gray-100 py-2">
+      <div class="container mx-auto flex justify-between items-center px-4">
+         <a class="text-blue-800" th:href="@{/railway/home}"> <i class="fas fa-home"></i> </a>
+         <div class="flex space-x-4">
+            <a class="text-white bg-blue-800 px-4 py-2 rounded" href="#"> IRCTC EXCLUSIVE </a>
+            <a class="text-orange-600" href="#"> TRAINS </a>
+            <a class="text-black" href="#"> LOYALTY </a>
+            <a class="text-orange-600" href="#"> IRCTC eWallet </a>
+            <a class="text-black" href="#"> BUSES </a>
+            <a class="text-black" href="#"> FLIGHTS </a>
+            <a class="text-black" href="#"> HOTELS </a>
+            <a class="text-black" href="#"> HOLIDAYS </a>
+            <a class="text-black" href="#"> MEALS </a>
+            <a class="text-black" href="#"> PROMOTIONS </a>
+            <a class="text-black" href="#"> MORE </a>
+         </div>
+      </div>
+   </nav>
+</header>

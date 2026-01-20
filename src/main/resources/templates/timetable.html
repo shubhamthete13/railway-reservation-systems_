@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title th:text="${timetable.timetableId != null ? 'Edit Timetable' : 'Add Timetable'}"></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font (Poppins) */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: white;
+        }
+
+        .heading {
+            font-weight: 600;
+        }
+
+        .text-light {
+            font-weight: 300;
+        }
+
+        .sidebar {
+            background-color: #f7fafc;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="flex">
+        <!-- Sidebar -->
+        <div th:replace="fragments/sidebar :: header" class="w-1/4 bg-gray-800 text-white p-6 h-screen"></div>
+
+        <!-- Main Content (Add/Edit Timetable Form) -->
+        <main class="w-3/4 p-6">
+            <h1 class="text-2xl font-bold mb-4" th:text="${timetable.timetableId != null ? 'Edit Timetable' : 'Add Timetable'}"></h1>
+
+            <!-- Timetable Form -->
+            <form th:action="@{/timetable/addtimetable}" method="post" th:object="${timetable}" class="bg-white p-6 rounded shadow-md">
+                <input type="hidden" th:field="*{timetableId}" />
+
+                <!-- Train Selection -->
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="train">Train</label>
+                    <select class="w-full border border-gray-300 p-2 rounded" id="train" name="train" th:field="*{train.trainId}" required>
+                        <option th:each="train : ${trains}" th:value="${train.trainId}" th:text="${train.trainName}"></option>
+                    </select>
+                </div>
+
+                <!-- Source Station -->
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="sourceStation">Source Station</label>
+                    <select class="w-full border border-gray-300 p-2 rounded" id="sourceStation" name="sourceStation" th:field="*{sourceStation.stationId}" required>
+                        <option th:each="station : ${stations}" th:value="${station.stationId}" th:text="${station.Name}"></option>
+                    </select>
+                </div>
+
+                <!-- Destination Station -->
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="destinationStation">Destination Station</label>
+                    <select class="w-full border border-gray-300 p-2 rounded" id="destinationStation" name="destinationStation" th:field="*{destinationStation.stationId}" required>
+                        <option th:each="station : ${stations}" th:value="${station.stationId}" th:text="${station.Name}"></option>
+                    </select>
+                </div>
+
+                <!-- Departure Time -->
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="departureTime">Departure Time</label>
+                    <input class="w-full border border-gray-300 p-2 rounded" type="datetime-local" id="departureTime" name="departureTime" th:field="*{departureTime}" required/>
+                </div>
+
+                <!-- Arrival Time -->
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="arrivalTime">Arrival Time</label>
+                    <input class="w-full border border-gray-300 p-2 rounded" type="datetime-local" id="arrivalTime" name="arrivalTime" th:field="*{arrivalTime}" required/>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-gray-700" for="price">Price</label>
+                    <input class="w-full border border-gray-300 p-2 rounded" type="number" id="price" name="price" th:field="*{price}" required/>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <span th:text="${timetable.timetableId != null ? 'Update Timetable' : 'Add Timetable'}"></span>
+                </button>
+
+                <!-- Back to Dashboard -->
+                <div class="mt-4 text-center">
+                    <a th:href="@{/railway/admindashboard}" class="text-blue-600 hover:underline">Back to Dashboard</a>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
